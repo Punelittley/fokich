@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги</title>
+    <link rel="stylesheet" href="/styles/common.css">
+    <link rel="stylesheet" href="/styles/services.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/services">Услуги</a></li>
+                <li><a href="#">О нас</a></li>
+            </ul>
+
+            <div class="brand-logo" onclick="location.href='/'">
+                <h1>perfection</h1>
+                <span>esthetique clinic</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="/gallery">Галерея</a></li>
+                <li><a href="/contacts">Контакты</a></li>
+                <li><a href="/cart">Корзина</a></li>
+                <li id="auth-btn-container" class="auth-btn-loading">
+                    <a href="/auth" class="btn-main">Войти</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="services-container">
+        <div class="services-hero">
+            <h2>Наши Услуги</h2>
+            <p>Мы объединяем искусство и науку, чтобы подчеркнуть вашу естественную красоту и подарить уверенность в
+                себе.</p>
+        </div>
+
+        <section class="service-category" data-category="Уход">
+            <h3>Уход</h3>
+            <div class="services-grid">
+                <article class="service-card" onclick="location.href='/service-info?id=cleansing'">
+                    <div class="service-card__info">
+                        <h4>Чистка лица (атравматичная)</h4>
+                        <p>Глубокое очищение без повреждения кожи, удаление токсинов и сужение пор.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'cleansing', 'Чистка лица (атравматичная)', '3 500 ₽', 'Уход')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">3 500 ₽</span>
+                </article>
+
+                <article class="service-card" onclick="location.href='/service-info?id=peeling'">
+                    <div class="service-card__info">
+                        <h4>Пилинг PRX-T33</h4>
+                        <p>Инновационная ревитализация кожи без реабилитации и шелушения.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'peeling', 'Пилинг PRX-T33', '4 800 ₽', 'Уход')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">4 800 ₽</span>
+                </article>
+
+                <article class="service-card" onclick="location.href='/service-info?id=massage'">
+                    <div class="service-card__info">
+                        <h4>Массаж лица (скульптурный)</h4>
+                        <p>Естественный лифтинг, улучшение кровотока и четкий овал лица.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'massage', 'Массаж лица (скульптурный)', '2 900 ₽', 'Уход')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">2 900 ₽</span>
+                </article>
+            </div>
+        </section>
+        <section class="service-category" data-category="Макияж">
+            <h3>Макияж</h3>
+            <div class="services-grid">
+                <article class="service-card" onclick="location.href='/service-info?id=day-makeup'">
+                    <div class="service-card__info">
+                        <h4>Дневной макияж</h4>
+                        <p>Лёгкий и естественный образ, подчёркивающий вашу натуральную красоту на каждый день.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'day-makeup', 'Дневной макияж', '2 500 ₽', 'Макияж')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">2 500 ₽</span>
+                </article>
+
+                <article class="service-card" onclick="location.href='/service-info?id=evening-makeup'">
+                    <div class="service-card__info">
+                        <h4>Вечерний макияж</h4>
+                        <p>Яркий и выразительный образ для особых мероприятий и торжественных вечеров.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'evening-makeup', 'Вечерний макияж', '3 500 ₽', 'Макияж')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">3 500 ₽</span>
+                </article>
+
+                <article class="service-card" onclick="location.href='/service-info?id=brow-styling'">
+                    <div class="service-card__info">
+                        <h4>Оформление бровей</h4>
+                        <p>Коррекция формы, окрашивание и ламинирование для идеального обрамления лица.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'brow-styling', 'Оформление бровей', '1 800 ₽', 'Макияж')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">1 800 ₽</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="service-category" data-category="Косметология">
+            <h3>Косметология</h3>
+            <div class="services-grid">
+                <article class="service-card" onclick="location.href='/service-info?id=biorevitalization'">
+                    <div class="service-card__info">
+                        <h4>Биоревитализация</h4>
+                        <p>Инъекционное увлажнение кожи гиалуроновой кислотой для сияния и упругости.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'biorevitalization', 'Биоревитализация', '7 000 ₽', 'Косметология')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">7 000 ₽</span>
+                </article>
+
+                <article class="service-card" onclick="location.href='/service-info?id=mesotherapy'">
+                    <div class="service-card__info">
+                        <h4>Мезотерапия</h4>
+                        <p>Микроинъекции витаминных коктейлей для восстановления и омоложения кожи.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'mesotherapy', 'Мезотерапия', '5 500 ₽', 'Косметология')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">5 500 ₽</span>
+                </article>
+
+                <article class="service-card" onclick="location.href='/service-info?id=rf-lifting'">
+                    <div class="service-card__info">
+                        <h4>RF-лифтинг</h4>
+                        <p>Аппаратная подтяжка кожи радиочастотной энергией без хирургического вмешательства.</p>
+                        <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                            <button class="btn-main btn-book-service"
+                                onclick="addToCart(event, 'rf-lifting', 'RF-лифтинг', '6 200 ₽', 'Косметология')">В
+                                корзину</button>
+                        </div>
+                    </div>
+                    <span class="service-price">6 200 ₽</span>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="contact-strip">
+        <div class="contact-grid">
+            <div class="contact-box">
+                <h5>Консультации</h5>
+                <p>+7 (3532) 45-52-00</p>
+            </div>
+            <div class="contact-box">
+                <h5>Локация</h5>
+                <p>Оренбург, пр. Братьев Коростелёвых, 159</p>
+            </div>
+            <div class="contact-box">
+                <h5>Режим работы</h5>
+                <p>Пн — Вс: 09:00 - 19:00</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/scripts/auth-status.js"></script>
+    <script src="/scripts/burger-menu.js"></script>
+    <script>
+        function addToCart(event, id, title, price, category) {
+            event.stopPropagation();
+            let cart = JSON.parse(localStorage.getItem('perfection_cart')) || [];
+            cart.push({ id, title, price, category });
+            localStorage.setItem('perfection_cart', JSON.stringify(cart));
+            alert(`Услуга "${title}" добавлена в корзину!`);
+        }
+
+        async function loadCustomServices() {
+            try {
+                const res = await fetch('/api/services');
+                if (!res.ok) return;
+                const customServices = await res.json();
+
+                if (customServices && customServices.length > 0) {
+                    customServices.forEach(svc => {
+                        let categorySection = document.querySelector(`.service-category[data-category="${svc.category}"]`);
+
+
+                        const grid = categorySection ? categorySection.querySelector('.services-grid') : document.querySelector('.services-grid');
+
+                        let displayPrice = svc.price;
+                        if (displayPrice && !displayPrice.includes('₽')) {
+                            displayPrice += ' ₽';
+                        }
+
+                        const article = document.createElement('article');
+                        article.className = 'service-card';
+                        article.onclick = () => location.href = `/service-info?id=${svc.id}`;
+
+                        article.innerHTML = `
+                            <div class="service-card__info">
+                                <h4>${svc.title}</h4>
+                                <p>${svc.description}</p>
+                                <div class="service-card__actions" style="justify-content: flex-end; width: 100%;">
+                                    <button class="btn-main btn-book-service" onclick="addToCart(event, '${svc.id}', '${svc.title.replace(/'/g, "\\'")}', '${displayPrice}', '${svc.category}')">В корзину</button>
+                                </div>
+                            </div>
+                            <span class="service-price">${displayPrice}</span>
+                        `;
+                        grid.appendChild(article);
+                    });
+                }
+            } catch (err) {
+                console.error("Failed to load custom services:", err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCustomServices);
+    </script>
+</body>
+
+</html>

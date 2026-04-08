@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инфо об услуге</title>
+    <link rel="stylesheet" href="/styles/common.css">
+    <link rel="stylesheet" href="/styles/service-info.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <nav class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/services">Услуги</a></li>
+                <li><a href="/about">О нас</a></li>
+            </ul>
+
+            <div class="brand-logo" onclick="location.href='/'">
+                <h1>perfection</h1>
+                <span>esthetique clinic</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="/gallery">Галерея</a></li>
+                <li><a href="/contacts">Контакты</a></li>
+                <li><a href="/cart">Корзина</a></li>
+                <li id="auth-btn-container" class="auth-btn-loading">
+                    <a href="/auth" class="btn-main">Войти</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="service-info-container">
+        <div class="service-header" id="service-header">
+            <span id="service-category-name">Категория</span>
+            <h2 id="service-title">Загрузка...</h2>
+            <div class="service-main-image" id="service-main-image"></div>
+        </div>
+
+        <section class="service-main">
+            <div class="service-description">
+                <h3>О процедуре</h3>
+                <p id="service-full-description">
+                    Информация о процедуре загружается. Пожалуйста, подождите...
+                </p>
+
+                <div class="info-section">
+                    <h4>Показания</h4>
+                    <ul class="info-list" id="indications-list">
+                        <li>Загрузка...</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h4>Противопоказания</h4>
+                    <ul class="info-list" id="contraindications-list">
+                        <li>Хронические заболевания в стадии обострения</li>
+                        <li>Беременность и лактация</li>
+                        <li>Индивидуальная непереносимость</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-details">
+                <div class="detail-item">
+                    <label>Стоимость</label>
+                    <span id="service-price">от 0 ₽</span>
+                </div>
+                <div class="detail-item">
+                    <label>Длительность</label>
+                    <span id="service-duration">45 - 60 мин.</span>
+                </div>
+                <div class="detail-item">
+                    <label>Эффект</label>
+                    <span>Сразу после процедуры</span>
+                </div>
+                <button class="btn-main btn-large-book" id="add-to-cart-btn" style="margin-bottom: 10px;">В
+                    корзину</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="contact-strip">
+        <div class="contact-grid">
+            <div class="contact-box">
+                <h5>Консультации</h5>
+                <p>+7 (3532) 45-52-00</p>
+            </div>
+            <div class="contact-box">
+                <h5>Локация</h5>
+                <p>Оренбург, пр. Братьев Коростелёвых, 159</p>
+            </div>
+            <div class="contact-box">
+                <h5>Режим работы</h5>
+                <p>Пн — Вс: 09:00 - 19:00</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/scripts/auth-status.js"></script>
+    <script src="/scripts/burger-menu.js"></script>
+    <script>
+        const servicesData = {
+            'cleansing': {
+                title: 'Чистка лица (атравматичная)',
+                category: 'Лицо & Эстетика',
+                description: 'Комплексная процедура, направленная на глубокое очищение кожи без механического повреждения. Она позволяет эффективно удалить загрязнения, избыток себума и токсины, при этом не травмируя эпидермис. Подходит для любого типа кожи, включая чувствительную.',
+                price: '3 500 ₽',
+                duration: '60 мин.',
+                image: '/img/chistka.webp',
+                indications: [
+                    'Закупоренные поры и комедоны',
+                    'Тусклый цвет лица',
+                    'Снижение тонуса кожи',
+                    'Жирный блеск'
+                ]
+            },
+            'peeling': {
+                title: 'Пилинг',
+                category: 'Лицо & Эстетика',
+                description: 'Инновационная процедура химической ревитализации кожи, которая позволяет добиться выраженного эффекта омоложения без реабилитации и шелушения. Пилинг воздействует на глубокие слои дермы, стимулируя обновление клеток.',
+                price: '4 800 ₽',
+                duration: '45 мин.',
+                image: '/img/pill.png',
+                indications: [
+                    'Мимические морщины',
+                    'Потеря упругости',
+                    'Постакне и рубцы',
+                    'Гиперпигментация'
+                ]
+            },
+            'massage': {
+                title: 'Массаж лица (скульптурный)',
+                category: 'Лицо & Эстетика',
+                description: 'Естественный лифтинг, улучшение кровотока и четкий овал лица. Процедура направлена на работу с глубокими мышцами лица, помогая снять зажимы и восстановить контуры.',
+                price: '2 900 ₽',
+                duration: '40 мин.',
+                image: '/img/skyl.webp',
+                indications: [
+                    'Отечность',
+                    'Потеря четкости овала',
+                    'Мышечное напряжение',
+                    'Морщины'
+                ]
+            },
+            'day-makeup': {
+                title: 'Дневной макияж',
+                category: 'Макияж',
+                description: 'Лёгкий и естественный образ, подчёркивающий вашу натуральную красоту на каждый день. Идеально подходит для работы, деловых встреч или прогулок.',
+                price: '2 500 ₽',
+                duration: '45 мин.',
+                image: '/img/dnev.webp',
+                indications: ['Ежедневный образ', 'Деловая встреча', 'Фотосессия']
+            },
+            'evening-makeup': {
+                title: 'Вечерний макияж',
+                category: 'Макияж',
+                description: 'Яркий и выразительный образ для особых мероприятий и торжественных вечеров. Мы подчеркнем ваши достоинства и создадим стойкий мейкап.',
+                price: '3 500 ₽',
+                duration: '60-90 мин.',
+                image: '/img/dnev.webp',
+                indications: ['Торжество', 'Свадьба', 'Вечерний выход']
+            },
+            'brow-styling': {
+                title: 'Оформление бровей',
+                category: 'Макияж',
+                description: 'Коррекция формы, окрашивание и ламинирование для идеального обрамления лица. Индивидуальный подбор оттенка и формы.',
+                price: '1 800 ₽',
+                duration: '40 мин.',
+                image: '/img/brovi.jpg',
+                indications: ['Нечеткая форма', 'Тусклый цвет', 'Непослушные волоски']
+            },
+            'biorevitalization': {
+                title: 'Биоревитализация',
+                category: 'Косметология',
+                description: 'Инъекционное увлажнение кожи гиалуроновой кислотой для сияния и упругости. Глубокое восстановление водного баланса.',
+                price: '7 000 ₽',
+                duration: '60 мин.',
+                image: '/img/bior.jpg',
+                indications: ['Сухость кожи', 'Мелкие морщины', 'Снижение тонуса']
+            },
+            'mesotherapy': {
+                title: 'Мезотерапия',
+                category: 'Косметология',
+                description: 'Микроинъекции витаминных коктейлей для восстановления и омоложения кожи. Подбор состава под ваши индивидуальные потребности.',
+                price: '5 500 ₽',
+                duration: '45-60 мин.',
+                image: '/img/mezo.png',
+                indications: ['Акне/постакне', 'Тусклый цвет', 'Выпадение волос']
+            },
+            'rf-lifting': {
+                title: 'RF-лифтинг',
+                category: 'Косметология',
+                description: 'Аппаратная подтяжка кожи радиочастотной энергией без хирургического вмешательства. Стимуляция выработки собственного коллагена.',
+                price: '6 200 ₽',
+                duration: '45 мин.',
+                image: '/img/rf.jpg',
+                indications: ['Дряблость кожи', 'Мешки под глазами', 'Второй подбородок']
+            }
+        };
+
+        async function loadServiceInfo() {
+            try {
+                const res = await fetch('/api/services');
+                if (res.ok) {
+                    const customServices = await res.json();
+                    customServices.forEach(svc => {
+                        let displayPrice = svc.price;
+                        if (displayPrice && !displayPrice.includes('₽')) displayPrice += ' ₽';
+
+                        servicesData[svc.id] = {
+                            title: svc.title,
+                            category: svc.category,
+                            description: svc.description,
+                            price: displayPrice,
+                            duration: svc.duration,
+                            image: svc.image || '',
+                            indications: svc.indications || [],
+                            contraindications: svc.contraindications || []
+                        };
+                    });
+                }
+            } catch (err) {
+                console.error("Could not load custom services", err);
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const serviceId = params.get('id') || 'cleansing';
+            const service = servicesData[serviceId] || servicesData['cleansing'];
+
+            document.getElementById('service-title').innerText = service.title;
+            document.getElementById('service-category-name').innerText = service.category;
+            document.getElementById('service-full-description').innerText = service.description;
+            document.getElementById('service-price').innerText = service.price;
+            document.getElementById('service-duration').innerText = service.duration;
+
+            if (service.image) {
+                document.getElementById('service-main-image').style.backgroundImage = `url('${service.image}')`;
+            }
+            const idxList = document.getElementById('indications-list');
+            idxList.innerHTML = '';
+            if (service.indications && service.indications.length > 0) {
+                service.indications.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerText = item;
+                    idxList.appendChild(li);
+                });
+            } else {
+                idxList.innerHTML = '<li>Специфические показания отсутствуют</li>';
+            }
+
+            const cidxList = document.getElementById('contraindications-list');
+            cidxList.innerHTML = '';
+            if (service.contraindications && service.contraindications.length > 0) {
+                service.contraindications.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerText = item;
+                    cidxList.appendChild(li);
+                });
+            } else {
+                cidxList.innerHTML = '<li>Общие противопоказания</li>';
+            }
+            const cartBtn = document.getElementById('add-to-cart-btn');
+            cartBtn.onclick = () => {
+                let cart = JSON.parse(localStorage.getItem('perfection_cart')) || [];
+                cart.push({
+                    id: serviceId,
+                    title: service.title,
+                    price: service.price,
+                    category: service.category
+                });
+                localStorage.setItem('perfection_cart', JSON.stringify(cart));
+                alert(`Услуга "${service.title}" добавлена в корзину!`);
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', loadServiceInfo);
+    </script>
+</body>
+
+</html>
